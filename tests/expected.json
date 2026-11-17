@@ -1,0 +1,18 @@
+{
+  "board": "catldpck",
+  "example": "example/n256-grid16x24.json",
+  "expected": {
+    "score": {
+      "d": 22,
+      "efficiency": {
+        "den": "7d",
+        "num": "210"
+      },
+      "k": 48,
+      "maxdeg": 4,
+      "n": 250
+    },
+    "status": "accepted"
+  },
+  "instance": "n256-grid16x24"
+}

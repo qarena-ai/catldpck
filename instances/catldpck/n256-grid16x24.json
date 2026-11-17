@@ -1,0 +1,1 @@
+{"board":"cat-ldpc-k","instance":"n256-grid16x24","mode":"ranked","cpu_seconds":300,"mem_mb":1024,"n_max":256,"grid_width":16,"grid_height":24,"d_min":22,"frontier_max":20,"row_weight_max":4,"column_degree_max":4,"rows_factor_max":2,"local_span":2}

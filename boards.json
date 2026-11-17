@@ -1,0 +1,44 @@
+{
+  "version": "demo-v0",
+  "boards": {
+    "catldpck": {
+      "title": "Most logical qubits at the required distance, local phase-flip codes for cat qubits (cat-ldpc-k)",
+      "order": [
+        [
+          "k",
+          "max"
+        ],
+        [
+          "n",
+          "min"
+        ],
+        [
+          "maxdeg",
+          "min"
+        ]
+      ],
+      "show": [
+        "k",
+        "d",
+        "n",
+        "maxdeg",
+        "efficiency"
+      ],
+      "instances": [
+        "n016-grid4x4",
+        "n064-grid8x8",
+        "n192-grid12x16",
+        "n256-grid16x24",
+        "n429-grid60x8"
+      ],
+      "debug": [
+        "n016-grid4x4"
+      ],
+      "rational": [
+        "efficiency"
+      ],
+      "cpu_seconds": 300,
+      "mem_mb": 1024
+    }
+  }
+}
