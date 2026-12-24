@@ -28,11 +28,11 @@
    "source": "generated"
   },
   {
-   "bytes": 16884,
+   "bytes": 19829,
    "license": "Apache-2.0",
    "origin": "generated",
    "path": "README.md",
-   "sha256": "1df3d032394fc11799666a54e5541885c070148c4323077466ff45d10329850f",
+   "sha256": "47bf962ad55d7f682f86c1acdcf3fa38ddd8d47ffdb2dd487347e86e8d451bb0",
    "source": "generated"
   },
   {
@@ -60,11 +60,11 @@
    "source": "site/baselines/catldpck_n256-grid16x24.json"
   },
   {
-   "bytes": 241,
+   "bytes": 242,
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "instances/catldpck/n016-grid4x4.json",
-   "sha256": "eb98b257816bec11450d2d21470a0a0ba50d3fa1b25f84d788af2474200107e2",
+   "sha256": "f7f3de666f31fce9f85f41e9da6d44990c82b6d284cb7a5b8dbfe09177e924a6",
    "source": "site/instances/catldpck/n016-grid4x4.json"
   },
   {
@@ -72,7 +72,7 @@
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "instances/catldpck/n064-grid8x8.json",
-   "sha256": "f9a6073be99adc77ab89789deec0caf35fef5b21c99a52a0e33c934f62ace505",
+   "sha256": "7e537d4b5d2f809fe8e85c753915ceec31a19d99628973eac6ebeddd0a07ffeb",
    "source": "site/instances/catldpck/n064-grid8x8.json"
   },
   {
@@ -80,7 +80,7 @@
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "instances/catldpck/n192-grid12x16.json",
-   "sha256": "84adbd34263e543925d3df783a4ca2077636ebaf2eea1da9a4e93db7949a4a49",
+   "sha256": "6c69b5ac33c8e510ef1e778a6f8a6f5c874b33c1908689f3888261571d4f5d2f",
    "source": "site/instances/catldpck/n192-grid12x16.json"
   },
   {
@@ -88,7 +88,7 @@
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "instances/catldpck/n256-grid16x24.json",
-   "sha256": "3e4143b7e51fd39c6b6196b694ea86636107b2439dd00f5cd5123316ca194802",
+   "sha256": "fadab560125558addbab7467640185f5ea4e53b4aa020d198072e10aaa66d26f",
    "source": "site/instances/catldpck/n256-grid16x24.json"
   },
   {
@@ -96,7 +96,7 @@
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "instances/catldpck/n429-grid60x8.json",
-   "sha256": "61fa23c02d2e52324f6890bd7d6bff162115b6e75cfb42275d4e1bdf79db5122",
+   "sha256": "bcbe64d1e1f7ecd150924a3bd6c9d5e03f8f3cd42585ffb6e3129e9d23fd8b56",
    "source": "site/instances/catldpck/n429-grid60x8.json"
   },
   {
@@ -124,11 +124,11 @@
    "source": "generated"
   },
   {
-   "bytes": 12009,
+   "bytes": 12586,
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "verifiers/catldpc.py",
-   "sha256": "a5d12ca95fdd61c10eddce801a91f1e8a2c90449cdb184b8bc228d97c35faf7c",
+   "sha256": "c791cac3cc586fec1e5c7075fa99cfdec62d7ffdb85f30cd765def2ed0934d44",
    "source": "site/verifiers/catldpc.py"
   },
   {
@@ -140,19 +140,19 @@
    "source": "site/verifiers/catldpck.py"
   },
   {
-   "bytes": 5046,
+   "bytes": 5478,
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "verifiers/common.py",
-   "sha256": "22ec290491a419429a380e54a572366fa768e840b48b9308112aec235b5ea6d8",
+   "sha256": "0d682d9c47821b3bf596dcffd93037e05e47864c35072ef44c14e8e5718efff0",
    "source": "site/verifiers/common.py"
   },
   {
-   "bytes": 6354,
+   "bytes": 44005,
    "license": "Apache-2.0",
    "origin": "qarena",
    "path": "verifiers/run_one.py",
-   "sha256": "2d066631105f07cddb12e8dcad312c6b6bef4b24e5deb856f0af305b6eb7833a",
+   "sha256": "6f4e0bcb81cf1eca17e50875dd61be8401ef6e1d035ce3000bf095c94d7f2dc4",
    "source": "site/verifiers/run_one.py"
   }
  ],
@@ -187,7 +187,7 @@
  "repository": "catldpck",
  "site": "https://qarena.ai/b/catldpck",
  "source": {
-  "hub_commit": "0fd19e0acd8e87a681013227b393be0de3bd9747",
+  "hub_commit": "06f46b26add6b1ee0743bea427225853d4d648d5",
   "manifest": "site/public_exports.json"
  }
 }

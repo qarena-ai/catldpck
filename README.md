@@ -39,7 +39,7 @@ Check your own file with `python3 -I verifiers/run_one.py catldpck <instance> my
 
 <p><b>Objective:</b> logical qubits, higher is better. <b>Ranking:</b> More logical qubits k rank first, among codes whose exact minimum distance is at least the instance's requirement. Ties are ranked by fewer data qubits, then lower maximum qubit degree, then submission number (lower first). The distance and k·d/n are reported but do not rank.</p>
 
-<p><b>Verification:</b> The verifier checks positions, locality, check weights and qubit degrees, and computes k by exact Gaussian elimination over GF(2). The distance is computed exactly by a dynamic program along your order: for every parity pattern of the checks that are open at the current position it keeps the lowest weight of a nonzero partial assignment, so the work grows as n·2^w for an order of frontier w (at most 20). The verifier then rebuilds a minimum-weight codeword and checks it directly. The verifier is the one of cat-ldpc, run on the same files. A second, independently written program (kernel enumeration and a Brouwer-Zimmermann search; the C version of that search was written after the verifier had been read, and it works differently) found no disagreement with it in the comparisons it could decide; 70 large cases were beyond its search budget and were skipped.</p>
+<p><b>Verification:</b> The verifier checks positions, locality, check weights and qubit degrees, and computes k by exact Gaussian elimination over GF(2). The distance is computed exactly by a dynamic program along your order: for every parity pattern of the checks that are open at the current position it keeps the lowest weight of a nonzero partial assignment, so the work grows as n·2^w for an order of frontier w (at most 23 to 25, set per instance). The verifier then rebuilds a minimum-weight codeword and checks it directly. The verifier is the one of cat-ldpc, run on the same files. A second, independently written program (kernel enumeration and a Brouwer-Zimmermann search; the C version of that search was written after the verifier had been read, and it works differently) found no disagreement with it in the comparisons it could decide; 70 large cases were beyond its search budget and were skipped.</p>
 
 ## Submission format
 
@@ -50,7 +50,11 @@ Limits on QArena (the same configuration as `boards.json`, used by the site's ad
 - file size: 20 MiB
 - CPU time per verification: 300 s
 - memory: 1024 MB
-- submissions per account and day: 5
+- submissions per account and day: 3
+
+## Where verification runs
+
+<p>Verification runs automatically on QArena's verification servers using this board's open verifier (CPU limit 300 s, memory 1,024 MB). Results are sent to QArena only.</p>
 
 Submit on the board page or through the API (https://qarena.ai/api). Every submission is public.
 
@@ -61,11 +65,11 @@ Instance files are in `instances/catldpck/` (headline instance: `n256-grid16x24`
 <table>
 <thead><tr><th>Instance</th><th>Label</th><th>Parameters</th><th>Kind</th><th>Reference score</th></tr></thead>
 <tbody>
-<tr><td><code>n016-grid4x4</code></td><td>4 × 4 grid, n ≤ 16, d ≥ 4</td><td>debug instance, frontier ≤ 8</td><td>debug</td><td></td></tr>
-<tr><td><code>n064-grid8x8</code></td><td>8 × 8 grid, n ≤ 64, d ≥ 8</td><td>frontier ≤ 20</td><td>ranked</td><td></td></tr>
-<tr><td><code>n192-grid12x16</code></td><td>12 × 16 grid, n ≤ 192, d ≥ 16</td><td>frontier ≤ 20</td><td>ranked</td><td>14 (Smaller member of a published family, checked by QArena; Ruiz et al. 2025, [165+8ℓ, 34+2ℓ, 22] at ℓ = −10: [85,14,22])</td></tr>
-<tr><td><code>n256-grid16x24</code></td><td>16 × 24 grid, n ≤ 256, d ≥ 22</td><td>frontier ≤ 20</td><td>ranked</td><td>30 (Smaller member of a published family, checked by QArena; Ruiz et al. 2025, [165+8ℓ, 34+2ℓ, 22] at ℓ = −2: [149,30,22])</td></tr>
-<tr><td><code>n429-grid60x8</code></td><td>60 × 8 grid, n ≤ 429, d ≥ 22</td><td>frontier ≤ 20</td><td>ranked</td><td>100 (Member of a published family, checked by QArena (the house baseline is this layout); Ruiz et al. 2025, [165+8ℓ, 34+2ℓ, 22] at ℓ = 33: [429,100,22])</td></tr>
+<tr><td><code>n016-grid4x4</code></td><td>4 × 4 grid, n ≤ 16, d ≥ 4</td><td>debug instance, frontier ≤ 25</td><td>debug</td><td></td></tr>
+<tr><td><code>n064-grid8x8</code></td><td>8 × 8 grid, n ≤ 64, d ≥ 8</td><td>frontier ≤ 25</td><td>ranked</td><td></td></tr>
+<tr><td><code>n192-grid12x16</code></td><td>12 × 16 grid, n ≤ 192, d ≥ 16</td><td>frontier ≤ 24</td><td>ranked</td><td>14 (Smaller member of a published family, checked by QArena; Ruiz et al. 2025, [165+8ℓ, 34+2ℓ, 22] at ℓ = −10: [85,14,22])</td></tr>
+<tr><td><code>n256-grid16x24</code></td><td>16 × 24 grid, n ≤ 256, d ≥ 22</td><td>frontier ≤ 23</td><td>ranked</td><td>30 (Smaller member of a published family, checked by QArena; Ruiz et al. 2025, [165+8ℓ, 34+2ℓ, 22] at ℓ = −2: [149,30,22])</td></tr>
+<tr><td><code>n429-grid60x8</code></td><td>60 × 8 grid, n ≤ 429, d ≥ 22</td><td>frontier ≤ 23</td><td>ranked</td><td>100 (Member of a published family, checked by QArena (this layout is the Baseline); Ruiz et al. 2025, [165+8ℓ, 34+2ℓ, 22] at ℓ = 33: [429,100,22])</td></tr>
 </tbody>
 </table>
 
@@ -91,12 +95,12 @@ k&middot;d/n instead. That score also pays for distance above the requirement: o
 nothing, and k is limited by the data-qubit budget and the chip area.</p>
 
 <ul>
-<li>n016-grid4x4: 4 &times; 4 grid, at most 16 data qubits, d &ge; 4, frontier at most 8. A debug instance. (On cat-ldpc the same grid has no distance
+<li>n016-grid4x4: 4 &times; 4 grid, at most 16 data qubits, d &ge; 4, frontier at most 25. A debug instance. (On cat-ldpc the same grid has no distance
 requirement; here d &ge; 1 would let a code with no checks win with k = n.)</li>
-<li>n064-grid8x8: 8 &times; 8 grid, at most 64 data qubits, d &ge; 8, frontier at most 20.</li>
-<li>n192-grid12x16: grid 12 wide and 16 high, at most 192 data qubits, d &ge; 16, frontier at most 20.</li>
-<li>n256-grid16x24: grid 16 wide and 24 high, at most 256 data qubits, d &ge; 22, frontier at most 20.</li>
-<li>n429-grid60x8: grid 60 wide and 8 high, at most 429 data qubits, d &ge; 22, frontier at most 20. The published [429,100,22]
+<li>n064-grid8x8: 8 &times; 8 grid, at most 64 data qubits, d &ge; 8, frontier at most 25.</li>
+<li>n192-grid12x16: grid 12 wide and 16 high, at most 192 data qubits, d &ge; 16, frontier at most 24.</li>
+<li>n256-grid16x24: grid 16 wide and 24 high, at most 256 data qubits, d &ge; 22, frontier at most 23.</li>
+<li>n429-grid60x8: grid 60 wide and 8 high, at most 429 data qubits, d &ge; 22, frontier at most 23. The published [429,100,22]
 layout of Ruiz et al. (a box 59 qubits long and 8 high) fits it.</li>
 </ul>
 
@@ -108,7 +112,7 @@ about bit flips or about logical error rates under circuit noise.</p>
 Nature Communications 2025) searched local codes of this kind and found a family [165 + 8&ell;, 34 + 2&ell;, 22] with checks of
 weight at most 4 (weight 4 in the bulk) in 3 &times; 3 squares. These are automaton codes: every check has exactly one data qubit in its top row, so the
 bottom rows can be set freely and fix everything above them. The frontier limit is defined under Submission file. It allows
-orders that sweep strips up to about 9 data qubits wide when checks span three rows.</p>
+orders that sweep strips about 10 or 11 data qubits wide when checks span three rows.</p>
 
 ### Submission file
 
@@ -155,10 +159,16 @@ depends only on the open parities. At the end every check is closed, and the val
 entries for frontier w. The order affects the running time and memory; d does not depend on it.</li>
 <li>The verifier then rebuilds one codeword of weight d and checks it against every check before it reports anything. If d is
 below the instance's requirement, the rejection lists that codeword.</li>
-<li>Limits: 300 CPU seconds and 1 GB of memory. Measured at frontier 20 on the largest instances: 0.4 CPU seconds and 76 MB with
-256 data qubits (n256-grid16x24), 0.4 CPU seconds and 97 MB with 429 data qubits (n429-grid60x8), and 0.7 CPU seconds and 97 MB for the
-slowest pattern of table updates we could build at n = 429 (up to 1.7 times longer on a busy box); the n429 baseline, at frontier 14,
-takes 0.1 s and 35 MB. If a computation does not finish, the result is an error, which is not ranked.</li>
+<li>Limits: 300 CPU seconds and 1 GB of memory. Memory sets the frontier limit. It depends only on n and the frontier w: n&middot;2<sup>w</sup>/8 bytes
+to rebuild the codeword, plus about 7 bytes per table entry. Each instance's limit is the largest w at which the costliest file we could build
+(the most data qubits the instance allows, frontier exactly w) stays within three quarters of the memory limit on both Linux machines
+we measured: 418, 610, 606, 406 and 587 MB on n016, n064, n192, n256 and n429 on one PC core (numpy 1.26), 90 to 110 MB more with
+numpy 2.5, and at most 7 CPU seconds, the slowest pattern of table updates included. One step more, the same file runs out of memory
+on n064, n192 and n429; on n256 frontier 24 still fits (750 and 842 MB on the two machines) but leaves less than a quarter free. The n429 baseline, at frontier 14, takes 0.1 s and 35 MB. If a computation does
+not finish, the result is an error, which is not ranked.</li>
+<li>Until 2026-12-01 the frontier limit was 20 on every ranked instance (8 on n016), the value the cat-ldpc baselines use. QArena's audit
+of its rules found that the verifier checks larger frontiers within its limits, so each instance now allows as much as its memory does.
+Every file accepted before keeps its verdict and score, and a file refused only for its frontier may be submitted again.</li>
 </ul>
 
 ### Scoring
@@ -173,7 +183,7 @@ the copies fit the grid and the limit on n, so a good file packs several codes o
 
 ### Baseline and reference scores
 
-<div><table><tr><th>Instance</th><th>QArena baseline, checked here</th><th>Reference</th></tr>
+<div><table><tr><th>Instance</th><th>QArena's own construction, checked here</th><th>Reference</th></tr>
 <tr><td>n016-grid4x4</td><td>[16,8,4], frontier 8, maximum degree 4 (found by a randomised greedy cover of all patterns of weight 1 to 3).</td><td>Debug instance</td></tr>
 <tr><td>n064-grid8x8</td><td>[64,20,8], frontier 10: three automaton rectangles side by side, 2 &times; 8 (k = 4, n = 16) and two 4 &times; 6 (k = 8, n = 24 each), each with d &ge; 8.</td>
 <td>No member of the Ruiz et al. distance-22 family fits: each needs at least 10 columns.</td></tr>
@@ -185,7 +195,7 @@ the copies fit the grid and the limit on n, so a good file packs several codes o
 side by side need 52 + &ell;<sub>1</sub> + &ell;<sub>2</sub> &le; 60 columns and give at most k = 84.</td>
 <td>The same code: Ruiz et al. family at &ell; = 33, k = 100 (computed here). A submission that ties it shows as a tie.</td></tr></table></div>
 
-<p>The rectangle codes come from the search behind the cat-ldpc baselines (simulated annealing over automaton codes whose two bottom rows are
+<p>The Baseline on a leaderboard is the Reference code for n192, n256 and n429 (k = 14, 30 and 100; Ruiz et al.'s published family, scored here by QArena) and QArena's own construction for n016 and n064 (k = 8 and 20). The rectangle codes come from the search behind the cat-ldpc baselines (simulated annealing over automaton codes whose two bottom rows are
 free), run for each width on increasing heights (40 s per run, 420 s for the heights just below the first success) until the exact distance reached the requirement; the shortest such height is used. A packing program then chose, for each grid, the set of codes
 (rectangles of the search, rotated or not, and the light-cone codes) with the largest total k that fits the grid and the limit on n, and the smallest n among those. The
 verifier and an independently written program (kernel enumeration and a Brouwer-Zimmermann search) agree on every baseline (the Brouwer-Zimmermann search runs in C at n429, where k = 100). Nothing here is a proof of optimality: a code that is not a direct sum, or a better packing, can beat these numbers.</p>
@@ -198,6 +208,20 @@ smaller &ell;; n429-grid60x8 holds the member &ell; = 33, [429,100,22], and its 
 
 <p>A cat-qubit memory built to a target distance wants as many logical qubits as its data qubits and its chip area allow. Checks of weight at most 4
 inside 3 &times; 3 squares need only the short-range couplings of a planar superconducting chip, as in the surface code.</p>
+
+<p>On this board the degree of a data qubit is the number of checks that contain it (at most 4), and a check holds 2 to 4
+data qubits. Both are degrees of the Tanner graph of the classical phase-flip code; check ancillas and their wiring are outside the model. In the model
+of Ruiz et al. the connectivity degree of the processor is set by the weight of the stabilizers. A vendor's connectivity counts what a chip has to
+provide: the neighbours each physical qubit can be coupled to. Alice &amp; Bob's roadmap
+(<a href="https://alice-bob.com/roadmap">alice-bob.com/roadmap</a>, read 2026-11-20; announced 2026-11-18, see
+<a href="https://quantumcomputingreport.com/alice-bob-accelerates-modular-cat-qubit-roadmap-to-200-logical-qubits-from-3600-physical-qubits-by-2030/">Quantum
+Computing Report</a> and
+<a href="https://thequantuminsider.com/2026/11/18/alice-bobs-updated-roadmap-targets-200-logical-qubits-from-3600-physical-qubits-by-2030/">The Quantum
+Insider</a>) lists connectivity 2 and a repetition code for Helium (all cat qubits of the chip in a line), connectivity 3 to 4 and a repetition code for
+Beryllium (up to four neighbours per qubit), and connectivity 5 with an LDPC plus repetition code for Carbon, planned for 2030 with 3,600 physical cat
+qubits and 200 logical qubits (18 physical qubits per logical qubit, against 67 for a repetition code). It does not publish the LDPC code, its check
+weights or its layout. The connectivity of five is therefore not a check degree of this board, the limits here are not the announced machine's, and a
+record is a code under this board's model, not a design for that machine.</p>
 
 ## Repository contents
 

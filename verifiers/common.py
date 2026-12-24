@@ -2,6 +2,7 @@
 
 GF(2) vectors are Python ints used as bitsets (bit i = coordinate i). All routines are exact.
 """
+import functools
 import json
 import os
 
@@ -13,11 +14,11 @@ class Reject(Exception):
     """The artifact is invalid. The message is shown to the submitter."""
 
 
-def _no_dupes(pairs):
+def _no_dupes(pairs, echo=True):
     d = {}
     for k, v in pairs:
         if k in d:
-            raise Reject(f"duplicate JSON key {k!r}")
+            raise Reject(f"duplicate JSON key {k!r}" if echo else "duplicate JSON key")
         d[k] = v
     return d
 
@@ -26,17 +27,18 @@ def _bad_const(x):
     raise Reject(f"non-finite number {x} not allowed")
 
 
-def _finite_float(s):
+def _finite_float(s, echo=True):
     v = float(s)
     if v != v or v in (float("inf"), float("-inf")):  # 1e999 parses to inf without passing through parse_constant
-        raise Reject(f"non-finite number {s[:20]}")
+        raise Reject(f"non-finite number {s[:20]}" if echo else f"non-finite number (a number of {len(s)} characters that overflows)")
     return v
 
 
 MAX_CONTAINERS = 2_500_000   # the largest legal artifact (qrom, 10^6 gates) needs about 10^6
 
 
-def load_artifact(path, max_bytes=20 * 1024 * 1024, max_containers=MAX_CONTAINERS, max_quotes=None, max_commas=None):
+def load_artifact(path, max_bytes=20 * 1024 * 1024, max_containers=MAX_CONTAINERS, max_quotes=None, max_commas=None, echo=True):
+    """echo=False (rsa-ladder, whose refused files are withheld while their reports are public): no message quotes the file."""
     if os.path.getsize(path) > max_bytes:
         raise Reject("artifact too large")
     with open(path, "rb") as f:
@@ -52,7 +54,8 @@ def load_artifact(path, max_bytes=20 * 1024 * 1024, max_containers=MAX_CONTAINER
     if max_commas is not None and raw.count(b",") > max_commas:   # a 64 MiB list of numbers costs about 900 MiB to decode
         raise Reject(f"artifact has more than {max_commas:,} commas")
     try:
-        obj = json.loads(txt, object_pairs_hook=_no_dupes, parse_constant=_bad_const, parse_float=_finite_float)
+        obj = json.loads(txt, object_pairs_hook=_no_dupes if echo else functools.partial(_no_dupes, echo=False), parse_constant=_bad_const,
+                         parse_float=_finite_float if echo else functools.partial(_finite_float, echo=False))
     except Reject:
         raise
     except ValueError as e:

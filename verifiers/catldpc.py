@@ -1,4 +1,4 @@
-"""Board cat-ldpc: local classical phase-flip codes on a grid (SPEC_v3 s.4). Maximize k d / n.
+"""Board cat-ldpc: local classical phase-flip codes on a grid. Maximize k d / n.
 
 Artifact {"n": n, "H": [[i, ...], ...], "xy": [[x, y], ...], "order": [v, ...]}. The code is ker H over GF(2): its
 codewords are the phase-flip patterns that every check (row of H) sees an even number of times.
@@ -19,12 +19,18 @@ the slot mask of its rows, cost + 1, and from the all-zero prefix: state = mask,
 position i must have even parity, so states with its bit set are discarded, and its slot is reused later. Merging
 equal states by minimum cost is exact because what follows depends only on the open parities. At the end every row
 is closed, and the value of the empty parity vector is d. The table has 2^w entries (w = actual frontier, at most
-frontier_max: 20 on the ranked instances after review amendment C2), so the program costs n 2^w integer updates
-(0.4 s CPU at w = 20, both at n = 256 and at n = 429, the largest instance, n429-grid60x8, and 0.7 s for the slowest pattern of
-table updates built at n = 429, each up to 1.7 times longer on a busy box; 0.1 s for the n429 baseline, whose column sweep has
-w = 14 at every width of the Ruiz et al. family). For the witness it stores one bit per state and step,
-"did the value 1 give the minimum" (n 2^w / 8 bytes, 32 MiB at n = 256 and 56 MiB at n = 429 at the cap), rebuilds a minimum-weight codeword backwards and checks it directly
+frontier_max), so the program costs n 2^w integer updates. For the witness it stores one bit per state and step,
+"did the value 1 give the minimum" (n 2^w / 8 bytes), rebuilds a minimum-weight codeword backwards and checks it directly
 (H x = 0, |x| = d) before anything is reported; any mismatch is an internal error (status error), never an accept.
+Memory is fixed by n and w: n 2^w / 8 bytes of witness plus about 7 bytes per table entry (the table and its temporaries).
+frontier_max is set per cell from it (earlier 20 on the ranked cells and 8 on the debug one): 25 on n016
+and n064, 24 on n192, 23 on n256 and n429, the largest w at which the costliest file of the cell (n = n_max, frontier exactly
+w) stays within three quarters of the 1,024 MB limit on both Linux platforms measured. Through run_one.py on one core, on the
+box (numpy 1.26) and on Alpine (numpy 2.5): 418/513, 610/705, 606/714, 406/506 (n256 at 23; 750/842 at 24) and 587/679 MiB of
+address space, and at most 6.6 s of CPU (the slowest pattern of table updates, scattered slots, included); at w + 1 the same
+file runs out of memory on the box and returns status error, except on n016 (26 fits, at 774 MiB) and n256 (24 fits, above).
+At w = 20, 0.4 s at
+n = 256 and at n = 429; 0.1 s for the n429 baseline, whose column sweep has w = 14 at every width of the Ruiz et al. family.
 """
 import os
 import time

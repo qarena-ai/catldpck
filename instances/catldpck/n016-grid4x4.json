@@ -1,1 +1,1 @@
-{"board":"cat-ldpc-k","instance":"n016-grid4x4","mode":"debug","cpu_seconds":300,"mem_mb":1024,"n_max":16,"grid_width":4,"grid_height":4,"d_min":4,"frontier_max":8,"row_weight_max":4,"column_degree_max":4,"rows_factor_max":2,"local_span":2}
+{"board":"cat-ldpc-k","instance":"n016-grid4x4","mode":"debug","cpu_seconds":300,"mem_mb":1024,"n_max":16,"grid_width":4,"grid_height":4,"d_min":4,"frontier_max":25,"row_weight_max":4,"column_degree_max":4,"rows_factor_max":2,"local_span":2}
